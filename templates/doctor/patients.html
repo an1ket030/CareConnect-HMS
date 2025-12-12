@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}My Patients · Doctor{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">My Patients</h1>
+<div class="card shadow-sm border-0">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="small text-uppercase text-muted">
+          <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Contact</th><th class="text-end">History</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in patients %}
+          <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.user.username }}</td>
+            <td>{{ p.user.email }}</td>
+            <td>{{ p.contact or '-' }}</td>
+            <td class="text-end">
+              <a href="{{ url_for('doctor.patient_history', patient_id=p.id) }}" class="btn btn-sm btn-outline-primary">View</a>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-3">No patients yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

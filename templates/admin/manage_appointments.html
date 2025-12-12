@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Appointments · Admin{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">All Appointments</h1>
+  <div>
+    <a href="{{ url_for('admin.appointments') }}" class="btn btn-sm btn-outline-secondary">All</a>
+    <a href="{{ url_for('admin.appointments', status='Booked') }}" class="btn btn-sm btn-outline-warning">Booked</a>
+    <a href="{{ url_for('admin.appointments', status='Completed') }}" class="btn btn-sm btn-outline-success">Completed</a>
+    <a href="{{ url_for('admin.appointments', status='Cancelled') }}" class="btn btn-sm btn-outline-secondary">Cancelled</a>
+  </div>
+</div>
+<div class="card shadow-sm border-0">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="small text-uppercase text-muted">
+          <tr>
+            <th>ID</th>
+            <th>Doctor</th>
+            <th>Patient</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in appointments %}
+          <tr>
+            <td>{{ a.id }}</td>
+            <td>{{ a.doctor.user.username }}</td>
+            <td>{{ a.patient.user.username }}</td>
+            <td>{{ a.date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ a.time.strftime('%H:%M') }}</td>
+            <td>
+              <span class="badge bg-{% if a.status == 'Booked' %}warning{% elif a.status == 'Completed' %}success{% else %}secondary{% endif %}">
+                {{ a.status }}
+              </span>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-3">No appointments found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

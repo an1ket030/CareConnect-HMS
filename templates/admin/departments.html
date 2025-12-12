@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% from 'macros/forms.html' import render_field %}
+{% block title %}Departments · Admin{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Departments & Specializations</h1>
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0 hms-card-animated">
+      <div class="card-body">
+        <h2 class="h6 mb-3">Add Department</h2>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          {{ render_field(form.name, 'e.g. Cardiology') }}
+          {{ render_field(form.description, 'Short description (optional)') }}
+          {{ form.submit(class_='btn btn-primary hms-btn-animated') }}
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="small text-uppercase text-muted">
+              <tr>
+                <th>ID</th><th>Name</th><th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for d in departments %}
+              <tr>
+                <td>{{ d.id }}</td>
+                <td>{{ d.name }}</td>
+                <td>{{ d.description or '-' }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="3" class="text-center text-muted py-3">No departments added yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

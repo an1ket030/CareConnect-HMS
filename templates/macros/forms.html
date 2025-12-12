@@ -1,0 +1,16 @@
+{% macro render_field(field, placeholder='', icon_class='') %}
+  <div class="mb-3">
+    {{ field.label(class_='form-label') }}
+    <div class="input-group">
+      {% if icon_class %}
+        <span class="input-group-text"><i class="{{ icon_class }}"></i></span>
+      {% endif %}
+      {{ field(class_='form-control', placeholder=placeholder, **{'aria-describedby': field.id + '-help'}) }}
+    </div>
+    {% if field.errors %}
+      <div class="form-text text-danger">
+        {{ field.errors[0] }}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Manage Patients · Admin{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Manage Patients</h1>
+<div class="card shadow-sm border-0">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="small text-uppercase text-muted">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>DOB</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in patients %}
+          <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.user.username }}</td>
+            <td>{{ p.user.email }}</td>
+            <td>{{ p.contact or '-' }}</td>
+            <td>{{ p.dob or '-' }}</td>
+            <td class="text-end">
+              <a href="{{ url_for('admin.edit_patient', patient_id=p.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-3">No patients found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% from 'macros/forms.html' import render_field %}
+{% block title %}Search · Admin{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Search Patients & Doctors</h1>
+<div class="card shadow-sm border-0 mb-3">
+  <div class="card-body">
+    <form method="post" class="row g-2">
+      <div class="col-md-8">
+        {{ form.hidden_tag() }}
+        {{ form.q(class_='form-control', placeholder='Search by name, email, contact or specialization') }}
+      </div>
+      <div class="col-md-4 d-grid">
+        {{ form.submit(class_='btn btn-primary hms-btn-animated') }}
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <h2 class="h6 text-muted text-uppercase">Matching Patients</h2>
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-sm mb-0">
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Email</th><th>Contact</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in patients %}
+              <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.user.username }}</td>
+                <td>{{ p.user.email }}</td>
+                <td>{{ p.contact or '-' }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4" class="text-center text-muted py-2">No results.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <h2 class="h6 text-muted text-uppercase">Matching Doctors</h2>
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-sm mb-0">
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Email</th><th>Specialization</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for d in doctors %}
+              <tr>
+                <td>{{ d.id }}</td>
+                <td>{{ d.user.username }}</td>
+                <td>{{ d.user.email }}</td>
+                <td>{{ d.specialization }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4" class="text-center text-muted py-2">No results.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% from 'macros/forms.html' import render_field %}
+{% block title %}Login · CareConnect HMS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm border-0 hms-card-animated">
+      <div class="card-body p-4">
+        <h2 class="h4 mb-3 text-center">Login</h2>
+        <p class="text-muted text-center mb-4">Access your dashboard using your registered email.</p>
+        <form method="post" novalidate>
+          {{ form.hidden_tag() }}
+          {{ render_field(form.email, 'you@example.com') }}
+          {{ render_field(form.password, 'Password') }}
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="form-check">
+              {{ form.remember(class_='form-check-input') }}
+              {{ form.remember.label(class_='form-check-label') }}
+            </div>
+            <a href="#" class="small text-muted disabled">Forgot password?</a>
+          </div>
+          <div class="d-grid">
+            {{ form.submit(class_='btn btn-primary btn-lg hms-btn-animated') }}
+          </div>
+        </form>
+        <hr class="my-4">
+        <p class="small text-center text-muted">
+          New patient?
+          <a href="{{ url_for('auth.register') }}">Create an account</a>
+        </p>
+        <p class="small text-center text-muted">
+          Admin demo login: <code>admin@hospital.local</code> / <code>admin123</code>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

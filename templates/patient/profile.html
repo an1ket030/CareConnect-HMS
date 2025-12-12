@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% from 'macros/forms.html' import render_field %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">My Profile</h1>
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0 hms-card-animated">
+      <div class="card-body">
+        <form method="post" novalidate>
+          {{ form.hidden_tag() }}
+          {{ render_field(form.username) }}
+          {{ render_field(form.contact) }}
+          <div class="row">
+            <div class="col-md-6">
+              {{ render_field(form.dob) }}
+            </div>
+            <div class="col-md-6">
+              {{ render_field(form.address) }}
+            </div>
+          </div>
+          <div class="d-flex gap-2">
+            {{ form.submit(class_='btn btn-primary hms-btn-animated') }}
+            <a href="{{ url_for('patient.dashboard') }}" class="btn btn-outline-secondary">Back</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h2 class="h6 mb-2">Account Info</h2>
+        <p class="mb-1"><strong>Email:</strong> {{ patient.user.email }}</p>
+        <p class="mb-1"><strong>Joined:</strong> {{ patient.user.created_at.date() }}</p>
+        <p class="small text-muted mb-0">
+          Your personal and medical data is stored securely within this system.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+FIRST TIME EXECUTION: 
+    STEP-1: cd hms_project
+    STEP-2: python -m venv venv
+    STEP-3: venv\Scripts\activate
+    STEP-4: pip install -r requirements.txt
+    STEP-5: python app.py
+    
+NORMAL EXECUTION:
+     STEP-1: cd hms_project
+     STEP-2: venv\Scripts\activate
+     STEP-3: python app.py
+
+Github Commits:
+    git add .
+    git commit -m "Update message"
+    git push

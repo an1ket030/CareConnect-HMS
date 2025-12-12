@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}My Appointments{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">My Appointments</h1>
+  <a href="{{ url_for('patient.book_appointment') }}" class="btn btn-primary hms-btn-animated">Book Appointment</a>
+</div>
+<div class="card shadow-sm border-0">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0 align-middle">
+        <thead class="small text-uppercase text-muted">
+          <tr>
+            <th>Date</th><th>Time</th><th>Doctor</th><th>Status</th><th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in appointments %}
+          <tr>
+            <td>{{ a.date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ a.time.strftime('%H:%M') }}</td>
+            <td>Dr. {{ a.doctor.user.username }} ({{ a.doctor.specialization }})</td>
+            <td>
+              <span class="badge bg-{% if a.status == 'Booked' %}warning{% elif a.status == 'Completed' %}success{% else %}secondary{% endif %}">
+                {{ a.status }}
+              </span>
+            </td>
+            <td class="text-end">
+              {% if a.status == 'Booked' %}
+              <a href="{{ url_for('patient.reschedule_appointment', appointment_id=a.id) }}" class="btn btn-sm btn-outline-primary">Reschedule</a>
+              <form action="{{ url_for('patient.cancel_appointment', appointment_id=a.id) }}" method="post" class="d-inline">
+                <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Cancel this appointment?')">Cancel</button>
+              </form>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-3">You have no appointments yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<h2 class="h5 mt-4">Recent Treatment History</h2>
+<div class="card shadow-sm border-0">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="small text-uppercase text-muted">
+          <tr>
+            <th>Date</th><th>Doctor</th><th>Diagnosis</th><th>Prescription</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in appointments if a.status == 'Completed' and a.treatment %}
+          <tr>
+            <td>{{ a.date.strftime('%Y-%m-%d') }}</td>
+            <td>Dr. {{ a.doctor.user.username }}</td>
+            <td>{{ a.treatment.diagnosis or '-' }}</td>
+            <td>{{ a.treatment.prescription or '-' }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="text-center text-muted py-3">No completed treatments yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
